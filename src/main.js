@@ -1,15 +1,32 @@
-const prompt = require("prompt-sync")();
-// program to generate fibonacci series up to n terms
+package main;
 
-// take input from the user
-const number = parseInt(prompt('Enter the number of terms: '));
-let n1 = 0, n2 = 1, nextTerm;
+import promptSync from 'prompt-sync';
+import { isValidInput, generateFibonacci } from './fibonacci.js';
+import { FibonacciHandler } from './FibonacciHandler.js';
+import { ErrorHandler } from './ErrorHandler.js';
 
-console.log('Fibonacci Series:');
+const MAX_FIBONACCI_COUNT = 10000;
+const prompt = promptSync();
 
-for (let i = 1; i <= number; i++) {
-    console.log(n1);
-    nextTerm = n1 + n2;
-    n1 = n2;
-    n2 = nextTerm;
+const userInput = prompt('Enter the number of Fibonacci numbers to generate: ');
+
+if (!isValidInput(userInput)) {
+    ErrorHandler.displayError('Invalid input. Please enter a positive integer.');
+    process.exit(1);
+}
+
+const count = parseInt(userInput, 10);
+
+if (count > MAX_FIBONACCI_COUNT) {
+    ErrorHandler.displayError(`Input exceeds maximum limit of ${MAX_FIBONACCI_COUNT}.`);
+    process.exit(1);
+}
+
+const result = FibonacciHandler.handleFibonacciRequest(count);
+
+if (result.error) {
+    ErrorHandler.displayError(result.error);
+} else {
+    const fibonacciNumbers = generateFibonacci(count);
+    console.log(`Fibonacci numbers: ${fibonacciNumbers.join(', ')}`);
 }
