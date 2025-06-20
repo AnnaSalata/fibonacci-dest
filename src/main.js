@@ -1,7 +1,12 @@
 const prompt = require("prompt-sync")();
-// program to generate fibonacci series up to n terms
+function fib_usage() {
+    console.log("Instructions for generating Fibonacci numbers:");
+    console.log("1. Run the program.");
+    console.log("2. When prompted, enter the number of terms you want in the Fibonacci series.");
+    console.log("3. The program will display the Fibonacci series up to the specified number of terms.");
+}
 
-// take input from the user
+fib_usage();
 const number = parseInt(prompt('Enter the number of terms: '));
 let n1 = 0, n2 = 1, nextTerm;
 
